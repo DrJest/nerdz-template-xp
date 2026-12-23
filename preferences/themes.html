@@ -1,0 +1,37 @@
+<form id="themesfrm" class="form-grid">
+    <label for="themes-select">{$themes} {if="$mobile_b"}(mobile){else}(desktop){/if}</label>
+    <div class="inline">
+        <select name="theme" id="themes-select">
+        {loop="themes_a"}
+            <option value="{$value.tplno_n}" {if="$value.tplno_n == $mytplno_n"} selected {/if}>{$value.tplname_n}</option>
+        {/loop}
+        </select>
+        <input type="submit" value="{$edit}" />
+    </div>
+    <input type="hidden" name="tok" value="{$tok_n}" />
+    <p class="full small light">{$themes_descr}</p>
+</form>
+<hr />
+<div class="form-grid">
+    <label for="xp-scheme">{$color_scheme}</label>
+    <div class="inline">
+        <select id="xp-scheme">
+            <option value="blue">{$scheme_blue}</option>
+            <option value="olive">{$scheme_olive}</option>
+            <option value="silver">{$scheme_silver}</option>
+            <option value="classic">{$scheme_classic}</option>
+        </select>
+        <span id="xp-scheme-res" class="small light" hidden></span>
+    </div>
+    <span class="label">{$compact_mode}</span>
+    <div>
+        <label class="check"><input type="checkbox" id="xp-compact" /> {$compact_mode_hint}</label>
+        <p id="xp-compact-res" class="small light" hidden></p>
+    </div>
+    <span class="label">{$browser_notifications}</span>
+    <div>
+        <label class="check"><input type="checkbox" id="xp-desktop-notify" /> {$browser_notifications_hint}</label>
+        <p id="xp-desktop-notify-res" class="small light" data-denied="{$browser_notifications_denied}" data-unsupported="{$browser_notifications_unsupported}" hidden></p>
+    </div>
+</div>
+<script>NerdzXP.syncControls(); NerdzXP.initDesktopNotifyToggle();</script>

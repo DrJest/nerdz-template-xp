@@ -1,0 +1,75 @@
+<header id="site_title"{if="$logged_b"} data-me="{$myusername_n}" data-tok="{$tok_n}" data-notify-text="{$new_notifications_count}" data-pm-text="{$new_pms_count}" data-notify-ask="{$browser_notifications_ask}" data-notify-enable="{$browser_notifications_enable}" data-notify-later="{$browser_notifications_later}"{/if}>
+    <div class="topbar-inner">
+        {if="$logged_b"}
+        <button type="button" class="iconbtn menu-toggle" aria-label="{$menu}" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        {/if}
+        <div id="title_left">
+            {if="$logged_b"}
+            <button type="button" class="start-button" aria-expanded="false" aria-controls="startmenu"><span class="start-flag" aria-hidden="true"></span>NERDZ</button>
+            <nav id="startmenu" class="startmenu" aria-label="Start" hidden>
+                <div class="startmenu-head">
+                    <img src="{$mygravatarurl_n}&amp;s=96#" alt="" width="48" height="48" />
+                    <span>{$myusername_n}</span>
+                </div>
+                <div class="startmenu-body">
+                    <div class="startmenu-left">
+                        <a href="/home.php" accesskey="h" class="strong">NERDZ</a>
+                        <a href="/{$myusername4link_n}" accesskey="p" class="strong">{$profile}</a>
+                        <a href="/pm.php">{$pm}</a>
+                        <a href="/bookmarks.php">{$bookmarks}</a>
+                        {if="!empty($media_b)"}<a href="/{$myusername4link_n}media">{$media}</a>{/if}
+                        <a href="/userslist.php">{$users_list}</a>
+                        <a href="/projectslist.php">{$projects_list}</a>
+                    </div>
+                    <div class="startmenu-right">
+                        <a href="/preferences.php" accesskey="z" class="strong">{$preferences}</a>
+                        <a href="/information.php">{$about_nerdz}</a>
+                        <a href="/faq.php">F.A.Q.</a>
+                        <a href="/rank.php">Top 100</a>
+                        <a href="/stats.php">{$stats}</a>
+                        <a href="/terms.php">{$terms}</a>
+                        <a href="/NERDZilla:">{$bug_title}</a>
+                    </div>
+                </div>
+                <div class="startmenu-foot">
+                    <a href="/" id="logout" data-tok="{$tok_n}"><span class="logoff-icon" aria-hidden="true"></span>{$logout}</a>
+                </div>
+            </nav>
+            {else}
+            <a href="/home.php" accesskey="h" class="start-button"><span class="start-flag" aria-hidden="true"></span>NERDZ</a>
+            {/if}
+        </div>
+        {if="$logged_b"}
+        <form id="footersearch" class="topbar-search" role="search">
+            <input type="search" name="q" placeholder="{$search}" aria-label="{$search}" />
+            <button type="submit" class="sr-only">{$search}</button>
+        </form>
+        {/if}
+        <div id="title_right">
+            <nav aria-label="{$menu}">
+{if="$logged_b"}
+                <button type="button" class="iconbtn search-toggle" aria-label="{$search}" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                </button>
+                <a href="/pm.php" accesskey="m" id="gotopm" class="iconbtn" title="{$pm}" aria-label="{$pm}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>
+                    <span id="pmcounter" class="badge" accesskey="q"></span>
+                </a>
+                <button type="button" class="iconbtn notifybtn" title="{$notifications}" aria-label="{$notifications}" accesskey="x">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+                    <span id="notifycounter" class="badge"></span>
+                </button>
+                <span class="tray-clock" aria-hidden="true"></span>
+{else}
+    {if="$position_n != 'login'"}
+                <button type="button" class="btn btn-primary login-toggle" aria-expanded="false">{$login}</button>
+                {include="common/login"}
+    {/if}
+{/if}
+            </nav>
+        </div>
+    </div>
+</header>
+<div id="loadtxt" hidden></div>

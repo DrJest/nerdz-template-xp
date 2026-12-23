@@ -1,0 +1,42 @@
+<div id="main" class="single">
+    <main id="center_col">
+        <h1 class="page-head">{$create_project}</h1>
+        <div class="card">
+            <p class="light create-project-descr">{$create_project_descr}</p>
+            <form id="create" class="form-grid">
+                <label for="create-name">{$project_name}</label>
+                <input type="text" id="create-name" name="name" autocomplete="off" required />
+                <label for="create-description">{$description}</label>
+                <textarea id="create-description" name="description" rows="6"></textarea>
+                <label for="create-captcha">{$captcha}</label>
+                <div>
+                    <div class="captcha-row">
+                        <img alt="captcha" id="captcha" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#" width="90" height="30" />
+                        <button type="button" class="linkbtn" onclick="N.reloadCaptcha()">{$reload_captcha}</button>
+                    </div>
+                    <input type="text" id="create-captcha" name="captcha" autocomplete="off" required />
+                </div>
+                <span></span>
+                <div><input type="submit" value="{$create}" /></div>
+                <div class="full"><div class="error" id="err"></div></div>
+            </form>
+        </div>
+    </main>
+</div>
+<script>
+$(function() {
+    // we get here from the URL of a project that does not exist (/name:): offer that name
+    var wanted = decodeURIComponent(location.pathname.replace(/^\//, "").replace(/:.*$/, ""));
+    $("#create-name").val(wanted);
+
+    $("#create").on("submit", function(e) {
+        e.preventDefault();
+        N.json.createProject($(this).serialize(), function(d) {
+            $("#err").html(d.message);
+            if (d.status == "ok") {
+                location.href = "/" + encodeURIComponent($("#create-name").val()) + ":";
+            }
+        });
+    });
+});
+</script>
