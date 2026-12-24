@@ -435,8 +435,27 @@
             $start.attr("aria-expanded", open ? "true" : "false").toggleClass("pressed", open);
         }
 
+        // the picture of the user: no variable of the header has it, the list that completes the
+        // names in the editors does. Asked once, when the menu opens
+        var pictured = false;
+        function loadPicture() {
+            var name = String($header.data("me") || "").toLowerCase();
+            if (pictured || !name) {
+                return;
+            }
+            pictured = true;
+            $.getJSON("/i/users.ajax.php", { q: name, count: 10 }, function(users) {
+                $.each(users || [], function(i, u) {
+                    if (String(u.username_n).toLowerCase() === name && u.avatar64_n) {
+                        $startMenu.find(".startmenu-head img").attr("src", u.avatar64_n);
+                    }
+                });
+            });
+        }
+
         $start.on("click", function(e) {
             e.stopPropagation();
+            loadPicture();
             setStartMenu($startMenu.prop("hidden"));
         });
         $(document).on("click", function(e) {
